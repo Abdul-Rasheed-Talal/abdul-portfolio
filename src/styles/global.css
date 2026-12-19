@@ -146,7 +146,7 @@
 :root{
   --bg:#FAFAF9; --surface:#FFFFFF; --surface-2:#F5F5F4; --text:#0A0A0A; --muted:#525252;
   --primary:#0A0A0A; --on-primary:#FAFAF9; --signal:#65A30D; --signal-text:#3F6212;
-  --on-signal:#0A0A0A; --signal-soft:#F7FEE7; --border:#E7E5E4; --logo-ink:#0A0A0A; --logo-lime:#84CC16;
+  --on-signal:#0A0A0A; --signal-soft:#F7FEE7; --border:#E7E5E4; --logo-ink:#0A0A0A; --logo-lime:#65A30D;
   --shadow:0 1px 2px rgba(10,10,10,.05),0 12px 32px -12px rgba(10,10,10,.14);
   --radius:16px; --max:1120px;
   color-scheme:light;
