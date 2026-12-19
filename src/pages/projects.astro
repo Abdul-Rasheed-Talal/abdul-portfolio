@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = [
+  {
+    name: "Full-stack quiz app",
+    status: "Live demo",
+    text: "Quiz application with login and JWT authentication, bcrypt password hashing, server-side rendering, and real-time result calculation.",
+    tags: ["Express", "MongoDB", "JWT", "bcrypt", "JavaScript"],
+    live: "https://full-stack-quiz-app-delta.vercel.app/",
+    github: "https://github.com/Abdul-Rasheed-Talal/full_stack_quiz_app",
+  },
+  {
+    name: "GCT Bhakkar website",
+    status: "Live",
+    text: "Responsive website for Government College of Technology, Bhakkar, with JavaScript-driven content updates and form validation.",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    live: "https://gctbhakkar.netlify.app",
+    github: "https://github.com/Abdul-Rasheed-Talal/gct-bhakkar",
+  },
+  {
+    name: "Spotify clone",
+    status: "Live demo · learning project",
+    text: "Spotify-inspired music player with dynamic album and song loading, play/pause, next/previous, and an interactive seek bar. Built to learn the frontend properly, not as a product.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    live: "https://spotify-frontend-project.netlify.app/",
+    github: "https://github.com/Abdul-Rasheed-Talal/spotify-clone",
+  },
+  {
+    name: "Bank management system",
+    status: "Console application",
+    text: "C++ console application using object-oriented design: account creation, deposits, withdrawals, and balance inquiry.",
+    tags: ["C++", "OOP"],
+    live: null,
+    github: "https://github.com/Abdul-Rasheed-Talal/BankMgmSystem",
+  },
+];
+---
+
+<BaseLayout
+  title="Projects — Abdul Rasheed Talal"
+  description="Earlier projects by Abdul Rasheed Talal: a full-stack quiz app, the GCT Bhakkar college website, a Spotify clone learning project, and a C++ bank management system."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Projects</span></nav>
+      <p class="eyebrow">Projects</p>
+      <h1>Earlier work</h1>
+      <p class="lead">The projects that came before Bytellia. They are smaller, and some were built to learn — they stay here because they show the path, with live demos and source where they exist.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="grid grid-2">
+        {projects.map((project) => (
+          <article class="card">
+            <span class="meta">{project.status}</span>
+            <h3 style="margin-top:10px">{project.name}</h3>
+            <p>{project.text}</p>
+            <div class="pill-row">{project.tags.map((tag) => <span class="pill">{tag}</span>)}</div>
+            <p>
+              {project.live && <a class="card-link" href={project.live} rel="noopener" target="_blank">Live demo →</a>}
+              {project.live && " · "}
+              <a class="card-link" href={project.github} rel="noopener" target="_blank">GitHub →</a>
+            </p>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:32px"><a class="card-link" href="/#work">Current work: Bytellia, QuickCards, Web PDF, MediCore →</a></p>
+    </div>
+  </section>
+</BaseLayout>

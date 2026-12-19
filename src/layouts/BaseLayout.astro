@@ -1,0 +1,139 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og-image.png", Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://abdulrasheedtalal.bytellia.com/#person",
+      name: "Abdul Rasheed Talal",
+      url: "https://abdulrasheedtalal.bytellia.com/",
+      jobTitle: "Co-founder, Bytellia · Full-stack developer",
+      email: "hello@bytellia.com",
+      address: { "@type": "PostalAddress", addressLocality: "Bhakkar", addressCountry: "PK" },
+      worksFor: { "@type": "Organization", name: "Bytellia", url: "https://bytellia.com" },
+      alumniOf: [
+        { "@type": "EducationalOrganization", name: "Government College of Technology, Bhakkar" },
+        { "@type": "EducationalOrganization", name: "Govt. Model High School, Bhakkar" },
+      ],
+      knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Python", "Django", "PostgreSQL", "Astro", "Cloudflare"],
+      sameAs: [
+        "https://github.com/Abdul-Rasheed-Talal",
+        "https://www.linkedin.com/in/abdulrasheedtalal/",
+        "https://bytellia.com/team/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://abdulrasheedtalal.bytellia.com/#website",
+      url: "https://abdulrasheedtalal.bytellia.com/",
+      name: "Abdul Rasheed Talal",
+      alternateName: "abdulrasheedtalal.bytellia.com",
+      publisher: { "@id": "https://abdulrasheedtalal.bytellia.com/#person" },
+      inLanguage: "en",
+    },
+    {
+      "@type": "ProfilePage",
+      url: canonical.href,
+      mainEntity: { "@id": "https://abdulrasheedtalal.bytellia.com/#person" },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Abdul Rasheed Talal" />
+    <meta name="application-name" content="Abdul Rasheed Talal" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("abdul-portfolio-theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const root = document.documentElement;
+      const toggle = document.querySelector(".theme-toggle");
+      const currentTheme = () =>
+        root.dataset.theme ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const syncToggle = () => {
+        if (!toggle) return;
+        const dark = currentTheme() === "dark";
+        toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+        toggle.setAttribute("aria-pressed", String(dark));
+      };
+      syncToggle();
+      toggle?.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("abdul-portfolio-theme", next);
+        } catch (e) {}
+        syncToggle();
+      });
+      const menuBtn = document.querySelector(".menu-btn");
+      const links = document.querySelector(".nav-links");
+      menuBtn?.addEventListener("click", () => {
+        const open = links?.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(Boolean(open)));
+      });
+      links?.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("a")) {
+          links.classList.remove("open");
+          menuBtn?.setAttribute("aria-expanded", "false");
+        }
+      });
+    </script>
+  </body>
+</html>

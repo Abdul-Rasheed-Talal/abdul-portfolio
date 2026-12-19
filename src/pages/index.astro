@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const work = [
+  {
+    name: "Bytellia",
+    status: "Live · company site",
+    text: "The home of our four-person software team in Bhakkar: products, services with starting prices, team, and a daily AI and software blog. Built in Astro, deployed on Cloudflare.",
+    tags: ["Astro", "TypeScript", "Cloudflare", "SEO"],
+    href: "https://bytellia.com",
+    link: "Visit bytellia.com",
+  },
+  {
+    name: "QuickCards",
+    status: "Live · free product",
+    text: "A free greeting-card maker with 600+ templates across 34 occasions — birthdays, weddings, Eid, Christmas, thank-you and sorry cards. Static-exported Next.js on Cloudflare Workers, built for search traffic.",
+    tags: ["Next.js", "React", "TypeScript", "Sanity CMS"],
+    href: "https://quickcards.bytellia.com",
+    link: "Open QuickCards",
+  },
+  {
+    name: "Web PDF",
+    status: "Live · free tool",
+    text: "Merge, reorder, rotate and delete PDF pages entirely in the browser. Documents never leave the device, so there is no server to trust with them.",
+    tags: ["JavaScript", "PDF", "Privacy-first", "Cloudflare"],
+    href: "https://pdf.bytellia.com",
+    link: "Open Web PDF",
+  },
+  {
+    name: "MediCore",
+    status: "In development · final-year project",
+    text: "A hospital management system built specification-first, module by module: auth and roles, patients, appointments, encounters, laboratory, prescriptions, and billing. Modules M1–M7 are complete and tagged; M8 billing is in progress. It is a final-year project, not a commercial product today.",
+    tags: ["Django", "DRF", "React", "PostgreSQL", "Playwright"],
+    href: "https://github.com/Abdul-Rasheed-Talal/medicore-hospital-management-system",
+    link: "View on GitHub",
+  },
+];
+
+const skills = [
+  { group: "Frontend", items: ["React", "Next.js", "Astro", "TypeScript", "Tailwind CSS", "HTML & CSS"] },
+  { group: "Backend", items: ["Node.js", "Express", "Python", "Django", "REST APIs", "JWT auth"] },
+  { group: "Data", items: ["SQL", "PostgreSQL", "MySQL", "MongoDB"] },
+  { group: "Tools & delivery", items: ["Git & GitHub", "Cloudflare", "Vercel", "Figma", "CI checks", "Playwright"] },
+];
+---
+
+<BaseLayout
+  title="Abdul Rasheed Talal — Co-founder of Bytellia, full-stack developer"
+  description="Abdul Rasheed Talal is a co-founder of Bytellia and a full-stack developer in Bhakkar, Pakistan. Builder of QuickCards and Web PDF, and of MediCore, a spec-first hospital management system."
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Bhakkar, Pakistan</p>
+        <h1>Abdul Rasheed Talal</h1>
+        <p class="lead">Co-founder of <strong>Bytellia</strong> and a full-stack developer. I build focused web products — a card maker used for real occasions, a private PDF tool, and a hospital system built spec-first — and the same kind of software for clients.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#work">See selected work</a>
+          <a class="btn ghost" href="mailto:hello@bytellia.com">hello@bytellia.com</a>
+        </div>
+        <nav class="jump-nav" aria-label="On this page">
+          <a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-card mock-a">
+          <span class="tag">QuickCards</span>
+          <div class="big">600+ templates, 34 occasions</div>
+          <div class="lines"><i></i><i></i><i></i></div>
+        </div>
+        <div class="mock-card mock-b">
+          <span class="tag">MediCore</span>
+          <div class="big">Spec first. Then code.</div>
+          <div class="lines"><i></i><i></i><i></i></div>
+        </div>
+        <div class="mock-card mock-c">
+          <span class="tag">Web PDF</span>
+          <div class="big">Files stay on your device</div>
+        </div>
+        <span class="chip">Live on Cloudflare</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="anchor alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Selected work</p>
+        <h2>Real software, honestly labelled</h2>
+        <p>Live products say live. Work in development says so. Nothing here is a mockup presented as a launch.</p>
+      </div>
+      <div class="grid grid-2">
+        {work.map((item) => (
+          <article class="card">
+            <span class="meta">{item.status}</span>
+            <h3 style="margin-top:10px">{item.name}</h3>
+            <p>{item.text}</p>
+            <div class="pill-row">{item.tags.map((tag) => <span class="pill">{tag}</span>)}</div>
+            <p><a class="card-link" href={item.href} rel="noopener" target="_blank">{item.link} →</a></p>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:28px"><a class="card-link" href="/projects/">Earlier projects, including the quiz app and college website →</a></p>
+    </div>
+  </section>
+
+  <section id="skills" class="anchor">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Skills</p>
+        <h2>What I build with</h2>
+        <p>No percentage bars. These are tools I have shipped real work with, grouped by where they sit in a product.</p>
+      </div>
+      <div class="grid grid-4">
+        {skills.map((group) => (
+          <article class="card">
+            <h3>{group.group}</h3>
+            <div class="pill-row">{group.items.map((item) => <span class="pill">{item}</span>)}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="anchor alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2>Small tools, made properly</h2>
+      </div>
+      <div class="prose">
+        <p>I am a DAE Computer Information Technology student at Government College of Technology, Bhakkar, and a co-founder of <a href="https://bytellia.com" rel="noopener" target="_blank">Bytellia</a>, a four-person software team building products from Bhakkar for users well beyond our city.</p>
+        <p>My work sits across the stack: React and Next.js frontends, Node and Django backends, SQL databases, and deployment on Cloudflare. The habit that ties it together is writing things down first — specifications before code, small verified pieces, and honest status when something is still in development.</p>
+        <p>QuickCards taught me search and seasonal traffic. Web PDF taught me that privacy is a feature you design, not a policy you write afterwards. MediCore, my final-year hospital system, is teaching me how much structure serious software needs before the first line of code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="anchor">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I have worked</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="meta">2026 — present</span>
+          <h3 style="margin-top:10px">Co-founder, Bytellia</h3>
+          <p>Building and shipping our own products — QuickCards, Web PDF, and the company site — with Ali Raza, Muhammad Imran, and Abdul Saboor. Product direction, full-stack development, design system, and deployment.</p>
+          <p><a class="card-link" href="https://bytellia.com/team/" rel="noopener" target="_blank">Meet the team →</a></p>
+        </article>
+        <article class="card">
+          <span class="meta">2024 — present</span>
+          <h3 style="margin-top:10px">Full-stack developer, freelance</h3>
+          <p>Custom web applications for clients, from landing pages to authenticated full-stack apps, using React, Node, Express, and SQL or MongoDB depending on the job.</p>
+          <p><a class="card-link" href="https://bytellia.com/services/" rel="noopener" target="_blank">Services and starting prices →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="anchor alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Education</p>
+        <h2>Studying, with results</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="meta">2024 — 2027 · current</span>
+          <h3 style="margin-top:10px">DAE Computer Information Technology</h3>
+          <p>Government College of Technology, Bhakkar. Programming, networking, databases, and software development, with a final-year hospital management system.</p>
+          <ul class="ticks"><li><strong>1st year: 1174/1200 (97%)</strong> — 2nd position, PBTE board</li></ul>
+        </article>
+        <article class="card">
+          <span class="meta">2022 — 2024</span>
+          <h3 style="margin-top:10px">Matric, Science</h3>
+          <p>Govt. Model High School, Bhakkar. Mathematics, Physics, and Computer Science.</p>
+          <ul class="ticks"><li><strong>1147/1200 (95%)</strong></li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="anchor">
+    <div class="wrap">
+      <div class="cta">
+        <p class="eyebrow">Contact</p>
+        <h2>Have a project in mind?</h2>
+        <p>Email is the fastest way to reach me. Tell me what you want built, who it is for, and when you need it — I will reply with questions and an honest view on scope.</p>
+        <div class="hero-cta" style="justify-content:center">
+          <a class="btn" href="mailto:hello@bytellia.com">hello@bytellia.com</a>
+          <a class="btn ghost" href="https://github.com/Abdul-Rasheed-Talal" rel="noopener" target="_blank">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/abdulrasheedtalal/" rel="noopener" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

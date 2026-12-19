@@ -1,0 +1,42 @@
+---
+import Logo from "./Logo.astro";
+const year = new Date().getFullYear();
+---
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" aria-label="Abdul Rasheed Talal home"><Logo /><span>abdul rasheed talal</span></a>
+        <p class="muted small" style="margin-top:16px;max-width:22rem">Co-founder of Bytellia. Full-stack developer in Bhakkar, Pakistan, building small tools made properly.</p>
+      </div>
+      <div>
+        <h3>Work</h3>
+        <ul>
+          <li><a href="https://bytellia.com" rel="noopener" target="_blank">Bytellia</a></li>
+          <li><a href="https://quickcards.bytellia.com" rel="noopener" target="_blank">QuickCards</a></li>
+          <li><a href="https://pdf.bytellia.com" rel="noopener" target="_blank">Web PDF</a></li>
+          <li><a href="/projects/">All projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://github.com/Abdul-Rasheed-Talal" rel="noopener" target="_blank">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/abdulrasheedtalal/" rel="noopener" target="_blank">LinkedIn</a></li>
+          <li><a href="https://bytellia.com/team/" rel="noopener" target="_blank">Bytellia team</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@bytellia.com">hello@bytellia.com</a></li>
+          <li><a href="/#contact">Contact section</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} Abdul Rasheed Talal</span>
+      <span>Bhakkar, Pakistan</span>
+    </div>
+  </div>
+</footer>
