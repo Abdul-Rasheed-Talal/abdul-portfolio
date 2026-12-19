@@ -27,6 +27,24 @@ const work = [
     link: "Open Web PDF",
   },
   {
+    name: "DevXFlow",
+    status: "Live · internship project",
+    text: "AI-powered project management platform for software teams, built during my MERN stack internship at Zynvex Solutions.",
+    tags: ["MERN", "React", "Node.js", "AI"],
+    href: "https://devxflow.vercel.app",
+    link: "Open DevXFlow",
+    github: "https://github.com/Abdul-Rasheed-Talal/devflow",
+  },
+  {
+    name: "Dev Credentials",
+    status: "Live · security tool",
+    text: "Zero-knowledge encrypted credential and password manager suite — secrets are encrypted so the server never sees them in plain text.",
+    tags: ["TypeScript", "Encryption", "Zero-knowledge"],
+    href: "https://devcredentials.netlify.app",
+    link: "Open Dev Credentials",
+    github: "https://github.com/Abdul-Rasheed-Talal/credentials_manager",
+  },
+  {
     name: "MediCore",
     status: "In development · final-year project",
     text: "A hospital management system built specification-first, module by module: auth and roles, patients, appointments, encounters, laboratory, prescriptions, and billing. Modules M1–M7 are complete and tagged; M8 billing is in progress. It is a final-year project, not a commercial product today.",
@@ -96,7 +114,7 @@ const skills = [
             <h3 style="margin-top:10px">{item.name}</h3>
             <p>{item.text}</p>
             <div class="pill-row">{item.tags.map((tag) => <span class="pill">{tag}</span>)}</div>
-            <p><a class="card-link" href={item.href} rel="noopener" target="_blank">{item.link} →</a></p>
+            <p><a class="card-link" href={item.href} rel="noopener" target="_blank">{item.link} →</a>{item.github && <> · <a class="card-link" href={item.github} rel="noopener" target="_blank">GitHub →</a></>}</p>
           </article>
         ))}
       </div>
@@ -148,6 +166,17 @@ const skills = [
           <h3 style="margin-top:10px">Co-founder &amp; CEO, Bytellia</h3>
           <p>Building and shipping our own products — QuickCards, Web PDF, and the company site — with Ali Raza, Muhammad Imran, and Abdul Saboor. Product direction, full-stack development, design system, and deployment.</p>
           <p><a class="card-link" href="https://bytellia.com/team/" rel="noopener" target="_blank">Meet the team →</a></p>
+        </article>
+        <article class="card">
+          <span class="meta">One year</span>
+          <h3 style="margin-top:10px">Website developer, GCT Bhakkar</h3>
+          <p>Developed and maintained the Government College of Technology Bhakkar website for one year — content updates, fixes, and keeping the college's public face current.</p>
+          <p><a class="card-link" href="https://gctbhakkar.netlify.app" rel="noopener" target="_blank">College website →</a></p>
+        </article>
+        <article class="card">
+          <span class="meta">19 Aug — 27 Sep 2026 · 6 weeks</span>
+          <h3 style="margin-top:10px">MERN stack intern, Zynvex Solutions</h3>
+          <p>Six-week MERN stack internship (certificate ZYNVEX-CERT-1329). Built <a href="https://devxflow.vercel.app" rel="noopener" target="_blank">DevXFlow</a>, an AI-powered project management platform for software teams, during the internship.</p>
         </article>
         <article class="card">
           <span class="meta">2024 — present</span>
