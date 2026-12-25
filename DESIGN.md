@@ -84,12 +84,12 @@ Hard rules:
   (inline SVG) and consistent, or absent.
 - Sentence case headings. Short paragraphs. One idea per section.
 - Prices, limits, and privacy behaviour stated plainly where relevant
-  (e.g. Web PDF: files stay in the browser).
+  (e.g. Bytpaper: files stay in the browser).
 
 ## Consistency across products
 
 Every Bytellia product uses these tokens, type, logo, and copy rules, so a
-user moving between bytellia.com, QuickCards, Web PDF, and future tools sees
+user moving between bytellia.com, QuickCards, Bytpaper, and future tools sees
 one company. Product character lives inside the product surface (card artwork,
 event scenes), not in competing chrome. New product? Start from tokens.css +
 this file + the antislop skills; do not invent a new palette.
