@@ -396,3 +396,15 @@ footer.site ul a:hover{color:var(--text)}
 .nav-links a:not(.btn){min-height:44px;display:inline-flex;align-items:center}
 .btn{min-height:44px}
 @media (max-width:680px){.brand{font-size:1rem}.brand svg{width:30px;height:30px}}
+
+/* Real project screenshots (2027-01-02): actual product screens, sized
+   boxes reserve space so cards do not shift while images load. */
+.shot{margin:0 0 18px}
+.shot img{display:block;width:100%;height:auto;
+  border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.shot figcaption{font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;color:var(--muted);margin-top:8px}
+.hero-shots{display:grid;gap:16px}
+.hero-shots .shot{margin:0}
+.hero-shots .shot img{box-shadow:var(--shadow)}
+.hero-shot-b{margin-left:48px!important}
+@media (max-width:680px){.hero-shot-b{margin-left:0!important}}
