@@ -4,6 +4,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const work = [
   {
     name: "Bytellia",
+    image: "/images/projects/bytellia.webp",
+    alt: "Screenshot of bytellia.com, the Bytellia company site",
     status: "Live · company site",
     text: "The home of our small software team in Pakistan: products, services with starting prices, team, and a daily AI and software blog. Built in Astro, deployed on Cloudflare.",
     tags: ["Astro", "TypeScript", "Cloudflare", "SEO"],
@@ -12,6 +14,8 @@ const work = [
   },
   {
     name: "QuickCards",
+    image: "/images/projects/quickcards.webp",
+    alt: "Screenshot of the QuickCards greeting-card maker homepage",
     status: "Live · free product",
     text: "A free greeting-card maker with 600+ templates across 34 occasions — birthdays, weddings, Eid, Christmas, thank-you and sorry cards. Static-exported Next.js on Cloudflare Workers, built for search traffic.",
     tags: ["Next.js", "React", "TypeScript", "Sanity CMS"],
@@ -20,6 +24,8 @@ const work = [
   },
   {
     name: "Bytpaper",
+    image: "/images/projects/bytpaper.webp",
+    alt: "Screenshot of the Bytpaper PDF editor",
     status: "Live · free product",
     text: "Bytpaper by Bytellia is a private-by-default PDF editor with 20 free on-device tools — merge, split, sign, protect, crop, edit metadata and more. No signup, no watermark, and Urdu/Arabic RTL text renders correctly instead of breaking apart.",
     tags: ["React", "PDF.js", "Privacy-first", "Cloudflare"],
@@ -27,7 +33,19 @@ const work = [
     link: "Open Bytpaper",
   },
   {
+    name: "EventInvite",
+    image: "/images/projects/eventinvite.webp",
+    alt: "Screenshot of EventInvite animated wedding invitation designs",
+    status: "Live · digital invitations",
+    text: "Animated and 3D digital invitations for weddings, birthdays and events, personalised and shared through one link. Packages from $25, ordered on WhatsApp.",
+    tags: ["React", "GSAP", "Cloudflare"],
+    href: "https://invitations.bytellia.com",
+    link: "Open EventInvite",
+  },
+  {
     name: "DevXFlow",
+    image: "/images/projects/devxflow.webp",
+    alt: "Screenshot of DevXFlow project management platform",
     status: "Live · internship project",
     text: "AI-powered project management platform for software teams, built during my MERN stack internship at Zynvex Solutions.",
     tags: ["MERN", "React", "Node.js", "AI"],
@@ -37,6 +55,8 @@ const work = [
   },
   {
     name: "Dev Credentials",
+    image: "/images/projects/devcredentials.webp",
+    alt: "Screenshot of Dev Credentials encrypted vault",
     status: "Live · security tool",
     text: "Zero-knowledge encrypted credential and password manager suite — secrets are encrypted so the server never sees them in plain text.",
     tags: ["TypeScript", "Encryption", "Zero-knowledge"],
@@ -55,8 +75,10 @@ const work = [
   },
   {
     name: "MediCore",
-    status: "In development · final-year project",
-    text: "A hospital management system built specification-first, module by module: auth and roles, patients, appointments, encounters, laboratory, prescriptions, billing, and online payments. Modules M1–M9 are complete and tagged; M10 dashboard & reports is in progress (backend merged). It is a final-year project, not a commercial product today.",
+    image: "/images/projects/medicore.webp",
+    alt: "Screenshot of the MediCore hospital system sign-in",
+    status: "Complete · final-year project",
+    text: "A hospital management system built specification-first, module by module: auth and roles, patients, appointments, encounters, laboratory, prescriptions, billing, and online payments. All modules M1–M11 are complete and tagged v1.0.0; live deployment is the only step left. It is a final-year project, not a commercial product today.",
     tags: ["Django", "DRF", "React", "PostgreSQL", "Playwright"],
     href: "https://github.com/Abdul-Rasheed-Talal/medicore-hospital-management-system",
     link: "View on GitHub",
@@ -98,22 +120,15 @@ const skills = [
           <a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
         </nav>
       </div>
-      <div class="mock" aria-hidden="true">
-        <div class="mock-card mock-a">
-          <span class="tag">QuickCards</span>
-          <div class="big">600+ templates, 34 occasions</div>
-          <div class="lines"><i></i><i></i><i></i></div>
-        </div>
-        <div class="mock-card mock-b">
-          <span class="tag">MediCore</span>
-          <div class="big">Spec first. Then code.</div>
-          <div class="lines"><i></i><i></i><i></i></div>
-        </div>
-        <div class="mock-card mock-c">
-          <span class="tag">Bytpaper</span>
-          <div class="big">20 tools. Files stay on your device</div>
-        </div>
-        <span class="chip">Live on Cloudflare</span>
+      <div class="hero-shots">
+        <figure class="shot hero-shot-a">
+          <img src="/images/projects/quickcards.webp" alt="Screenshot of QuickCards, the free greeting-card maker with 600+ templates" width="960" height="510" loading="eager" fetchpriority="high" decoding="async" />
+          <figcaption>QuickCards, live</figcaption>
+        </figure>
+        <figure class="shot hero-shot-b">
+          <img src="/images/projects/bytpaper.webp" alt="Screenshot of the Bytpaper editor, PDF tools that run on your device" width="960" height="600" loading="lazy" decoding="async" />
+          <figcaption>Bytpaper editor, live</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -128,6 +143,7 @@ const skills = [
       <div class="grid grid-2">
         {work.map((item) => (
           <article class="card">
+            {item.image && <figure class="shot"><img src={item.image} alt={item.alt} width="960" height="600" loading="lazy" decoding="async" /></figure>}
             <span class="meta">{item.status}</span>
             <h3 style="margin-top:10px">{item.name}</h3>
             <p>{item.text}</p>
@@ -167,7 +183,7 @@ const skills = [
       <div class="prose">
         <p>I am a 3rd-year DAE Computer Information Technology student at Government College of Technology, Bhakkar, and co-founder &amp; CEO of <a href="https://bytellia.com" rel="noopener" target="_blank">Bytellia</a>, a small software team in Pakistan building products for users well beyond our borders.</p>
         <p>My work sits across the stack: React and Next.js frontends, Node and Django backends, SQL databases, and deployment on Cloudflare. The habit that ties it together is writing things down first — specifications before code, small verified pieces, and honest status when something is still in development.</p>
-        <p>QuickCards taught me search and seasonal traffic. Bytpaper taught me that privacy is a feature you design, not a policy you write afterwards. MediCore, my final-year hospital system, is teaching me how much structure serious software needs before the first line of code.</p>
+        <p>QuickCards taught me search and seasonal traffic. Bytpaper taught me that privacy is a feature you design, not a policy you write afterwards. MediCore, my final-year hospital system, taught me how much structure serious software needs before the first line of code.</p>
       </div>
     </div>
   </section>
@@ -182,7 +198,7 @@ const skills = [
         <article class="card">
           <span class="meta">2026 — present</span>
           <h3 style="margin-top:10px">Co-founder &amp; CEO, Bytellia</h3>
-          <p>Building and shipping our own products — QuickCards, Bytpaper, and the company site — with Ali Raza, Muhammad Imran, and Abdul Saboor. Product direction, full-stack development, design system, and deployment.</p>
+          <p>Building and shipping our own products — QuickCards, Bytpaper, EventInvite, and the company site — with Ali Raza, Muhammad Imran, and Abdul Saboor. Product direction, full-stack development, design system, and deployment.</p>
           <p><a class="card-link" href="https://bytellia.com/team/" rel="noopener" target="_blank">Meet the team →</a></p>
         </article>
         <article class="card">

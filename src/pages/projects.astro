@@ -12,6 +12,8 @@ const projects = [
   },
   {
     name: "GCT Bhakkar website",
+    image: "/images/projects/gct.webp",
+    alt: "Screenshot of the GCT Bhakkar college website homepage",
     status: "Live",
     text: "Responsive website for Government College of Technology, Bhakkar, with JavaScript-driven content updates and form validation.",
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
@@ -20,6 +22,8 @@ const projects = [
   },
   {
     name: "Spotify clone",
+    image: "/images/projects/spotify.webp",
+    alt: "Screenshot of the Spotify clone music player with playlists",
     status: "Live demo · learning project",
     text: "Spotify-inspired music player with dynamic album and song loading, play/pause, next/previous, and an interactive seek bar. Built to learn the frontend properly, not as a product.",
     tags: ["HTML", "CSS", "JavaScript"],
@@ -55,6 +59,7 @@ const projects = [
       <div class="grid grid-2">
         {projects.map((project) => (
           <article class="card">
+            {project.image && <figure class="shot"><img src={project.image} alt={project.alt} width="960" height="600" loading="lazy" decoding="async" /></figure>}
             <span class="meta">{project.status}</span>
             <h3 style="margin-top:10px">{project.name}</h3>
             <p>{project.text}</p>
